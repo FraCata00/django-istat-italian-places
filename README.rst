@@ -67,6 +67,10 @@ Quick start
 
     (If use the --force option, the command start without asking for confirmation)
 
+   Run it again to update the data. The rows keep their primary key, also when ISTAT
+   changes the code of a comune or of a province, as in Sardinia in 2026. Comuni and
+   provinces that no longer exist are not deleted.
+
 6. Visit http://127.0.0.1:8000/comuni-italiani/ to view the API index.
 
 7. Visit http://127.0.0.1:8000/comuni-italiani/regioni/ to view the API regioni.

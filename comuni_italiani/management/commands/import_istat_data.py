@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.core.management.base import BaseCommand
 from comuni_italiani.models import Comune, Provincia, Regione
-from comuni_italiani.utils.italian_localization import get_comuni_italiani
+from comuni_italiani.utils.italian_localization import OLD_CODE, get_comuni_italiani
 
 
 class Command(BaseCommand):
@@ -69,10 +69,17 @@ class Command(BaseCommand):
                     )
 
             existing_province = {p.code: p for p in Provincia.objects.all()}
+            # A province with a new code but the same name and region keeps its row,
+            # and with it the foreign keys of the project.
+            replaced = {
+                (p.denomination, p.region_id): p
+                for code, p in existing_province.items()
+                if code not in province_to_upsert
+            }
             to_create, to_update = [], []
             for code, d in province_to_upsert.items():
-                if code in existing_province:
-                    p = existing_province[code]
+                p = existing_province.get(code) or replaced.get((d["denomination"], d["region"].pk))
+                if p:
                     for k, v in d.items():
                         setattr(p, k, v)
                     to_update.append(p)
@@ -80,7 +87,7 @@ class Command(BaseCommand):
                     to_create.append(Provincia(**d))
 
             Provincia.objects.bulk_create(to_create)
-            Provincia.objects.bulk_update(to_update, ["denomination", "geographic_partition", "auto_code", "data", "region"])
+            Provincia.objects.bulk_update(to_update, ["code", "denomination", "geographic_partition", "auto_code", "data", "region"])
 
             province_map = {p.code: p for p in Provincia.objects.all()}
             self.stdout.write(self.style.SUCCESS(f"Province: {len(province_map)}"))
@@ -98,8 +105,9 @@ class Command(BaseCommand):
                     data=data,
                     province=province_map[data["Codice Provincia (Storico)(1)"]],
                 )
-                if code in existing_comuni:
-                    c = existing_comuni[code]
+                # The file has the previous code too: a comune that changed it keeps its row.
+                c = existing_comuni.get(code) or existing_comuni.get(data[OLD_CODE].zfill(6))
+                if c:
                     for k, v in obj_data.items():
                         setattr(c, k, v)
                     to_update.append(c)
@@ -107,7 +115,7 @@ class Command(BaseCommand):
                     to_create.append(Comune(**obj_data))
 
             Comune.objects.bulk_create(to_create, batch_size=500)
-            Comune.objects.bulk_update(to_update, ["progressive", "denomination", "geographic_partition", "data", "province"], batch_size=500)
+            Comune.objects.bulk_update(to_update, ["code", "progressive", "denomination", "geographic_partition", "data", "province"], batch_size=500)
 
             self.stdout.write(self.style.SUCCESS(f"Comuni creati: {len(to_create)}, aggiornati: {len(to_update)}"))
 
