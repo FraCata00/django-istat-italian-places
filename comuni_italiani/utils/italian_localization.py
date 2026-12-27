@@ -1,12 +1,11 @@
-import csv
-import os
+from io import BytesIO
 
+import openpyxl
 import requests
 
 """
-Directly from ISTAT CSV file at `http://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv`
+Directly from ISTAT file at `https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx`
 
-Permalink aggiornato: 30/06/2023
 Fonte: ISTAT
 Archive: `https://www.istat.it/it/archivio/6789`
 
@@ -47,55 +46,29 @@ Example of data GET from ISTAT:
 ```
 """
 
-URL = (
-    "http://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv"
-)
+URL = "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx"
 
-
-def download_file_csv_from_istat():
-    """
-    N.B. MAYBE FILE CSV SHOULD CONTAINS BAD CHARACTERS LIKE `0xe0` or any letter with accent.\n
-    Must be replaced with the correct letter without accent.
-    """
-
-    local_filename = URL.split("/")[-1]
-    local_filename = local_filename.lower()
-
-    r = requests.get(URL, stream=True)
-
-    with open(local_filename, "wb") as f:
-        for chunk in r.iter_content(chunk_size=1024):
-            if chunk:
-                f.write(chunk)
-
-    # replace bad characters with the correct letter without accent
-    with open(local_filename, "r", encoding="latin-1") as f:
-        content = f.read()
-
-        # re-write file with new encoding
-        with open(local_filename, "w", encoding="utf-8") as f:
-            f.write(content)
-
-    return local_filename
-
-
-# n.b. the separator is semi-colon = `;`
+# The code each comune had before the new provinces of Sardinia, in force since 2026.
+OLD_CODE = "Codice Comune numerico con 107 Province (dal 2017 al 2025)"
 
 
 def get_comuni_italiani():
     """
     Get the list of all italian cities, provinces and region from ISTAT
 
-    - The source is a CSV file at this URL: http://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv
+    - One dict for each comune, with the columns of the file as keys and text as values
+    - ISTAT also has the same list as a CSV file, but stopped updating it in January 2024
     """
 
-    csv_file = download_file_csv_from_istat()
+    response = requests.get(URL, timeout=60)
+    response.raise_for_status()
 
-    with open(csv_file, "r", encoding="utf-8") as f:
-        reader = csv.DictReader(f, delimiter=";")
-        comuni = [row for row in reader]
+    workbook = openpyxl.load_workbook(BytesIO(response.content), read_only=True)
+    rows = workbook.worksheets[0].iter_rows(values_only=True)
+    header = next(rows)
 
-    # remove file
-    os.remove(csv_file)
-
-    return comuni
+    return [
+        {key: "" if value is None else str(value) for key, value in zip(header, row) if key}
+        for row in rows
+        if row[0]
+    ]
