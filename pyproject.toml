@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-istat-italian-places"
-version = "0.5.0"
+version = "0.6.0"
 description = "The regions, provinces and municipalities of Italy as Django models, with the admin and a read-only API, from the official ISTAT list."
 readme = "README.md"
 license = "BSD-2-Clause"
