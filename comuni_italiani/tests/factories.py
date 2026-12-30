@@ -26,9 +26,7 @@ class ProvinciaFactory(DjangoModelFactory):
     code = factory.Sequence(lambda n: f"{n + 1:03d}")
     denomination = factory.Sequence(lambda n: f"Provincia {n + 1}")
     geographic_partition = factory.Iterator(_GEO_PARTITIONS)
-    auto_code = factory.Sequence(
-        lambda n: string.ascii_uppercase[n % 26] + string.ascii_uppercase[(n // 26) % 26]
-    )
+    auto_code = factory.Sequence(lambda n: string.ascii_uppercase[n % 26] + string.ascii_uppercase[(n // 26) % 26])
     data = factory.LazyAttribute(lambda o: {})
 
 

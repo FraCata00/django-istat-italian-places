@@ -64,14 +64,16 @@ class Command(BaseCommand):
             for data in data_istat:
                 code = data["Codice Provincia (Storico)(1)"]
                 if code not in province_to_upsert:
-                    province_to_upsert[code] = dict(
-                        code=code,
-                        denomination=data["Denominazione dell'Unità territoriale sovracomunale \n(valida a fini statistici)"],
-                        geographic_partition=data["Ripartizione geografica"],
-                        auto_code=data["Sigla automobilistica"],
-                        data=data,
-                        region=regioni_map[data["Codice Regione"]],
-                    )
+                    province_to_upsert[code] = {
+                        "code": code,
+                        "denomination": data[
+                            "Denominazione dell'Unità territoriale sovracomunale \n(valida a fini statistici)"
+                        ],
+                        "geographic_partition": data["Ripartizione geografica"],
+                        "auto_code": data["Sigla automobilistica"],
+                        "data": data,
+                        "region": regioni_map[data["Codice Regione"]],
+                    }
 
             existing_province = {p.code: p for p in Provincia.objects.all()}
             # A province with a new code but the same name and region keeps its row,
@@ -92,7 +94,9 @@ class Command(BaseCommand):
                     to_create.append(Provincia(**d))
 
             Provincia.objects.bulk_create(to_create)
-            Provincia.objects.bulk_update(to_update, ["code", "denomination", "geographic_partition", "auto_code", "data", "region"])
+            Provincia.objects.bulk_update(
+                to_update, ["code", "denomination", "geographic_partition", "auto_code", "data", "region"]
+            )
 
             province_map = {p.code: p for p in Provincia.objects.all()}
             self.stdout.write(self.style.SUCCESS(f"Province: {len(province_map)}"))
@@ -102,14 +106,14 @@ class Command(BaseCommand):
             to_create, to_update = [], []
             for data in data_istat:
                 code = data["Codice Comune formato alfanumerico"]
-                obj_data = dict(
-                    code=code,
-                    progressive=data["Progressivo del Comune (2)"],
-                    denomination=data["Denominazione in italiano"],
-                    geographic_partition=data["Ripartizione geografica"],
-                    data=data,
-                    province=province_map[data["Codice Provincia (Storico)(1)"]],
-                )
+                obj_data = {
+                    "code": code,
+                    "progressive": data["Progressivo del Comune (2)"],
+                    "denomination": data["Denominazione in italiano"],
+                    "geographic_partition": data["Ripartizione geografica"],
+                    "data": data,
+                    "province": province_map[data["Codice Provincia (Storico)(1)"]],
+                }
                 # The file has the previous code too: a comune that changed it keeps its row.
                 c = existing_comuni.get(code) or existing_comuni.get(data[OLD_CODE].zfill(6))
                 if c:
@@ -120,7 +124,11 @@ class Command(BaseCommand):
                     to_create.append(Comune(**obj_data))
 
             Comune.objects.bulk_create(to_create, batch_size=500)
-            Comune.objects.bulk_update(to_update, ["code", "progressive", "denomination", "geographic_partition", "data", "province"], batch_size=500)
+            Comune.objects.bulk_update(
+                to_update,
+                ["code", "progressive", "denomination", "geographic_partition", "data", "province"],
+                batch_size=500,
+            )
 
             self.stdout.write(self.style.SUCCESS(f"Comuni creati: {len(to_create)}, aggiornati: {len(to_update)}"))
 

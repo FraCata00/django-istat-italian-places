@@ -22,7 +22,7 @@ class DynamicFieldsModelSerializer(serializers.ModelSerializer):
             fields = "__all__"
     ```
 
-    In the example above, the `tags` field will only contain `id` and `name` fields instead of all the fields of the Tag model.
+    In the example above, `tags` has only the `id` and `name` of each tag.
     """
 
     def __init__(self, *args, **kwargs):

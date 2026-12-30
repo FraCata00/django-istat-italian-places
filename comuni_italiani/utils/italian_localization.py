@@ -44,7 +44,7 @@ def get_comuni_italiani():
         raise ValueError(f"the ISTAT file has changed, these columns are missing: {missing}")
 
     comuni = [
-        {key: "" if value is None else str(value) for key, value in zip(header, row) if key}
+        {key: "" if value is None else str(value) for key, value in zip(header, row, strict=False) if key}
         for row in rows
         if row[0]
     ]
