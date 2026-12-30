@@ -7,7 +7,7 @@ name = "django-istat-italian-places"
 version = "0.5.0"
 description = "The regions, provinces and municipalities of Italy as Django models, with the admin and a read-only API, from the official ISTAT list."
 readme = "README.md"
-license = "BSD-3-Clause"
+license = "BSD-2-Clause"
 license-files = ["LICENSE"]
 authors = [{ name = "Francesco Cataldo", email = "francy111200@gmail.com" }]
 requires-python = ">=3.10"
@@ -24,6 +24,7 @@ classifiers = [
     "Framework :: Django :: 4.2",
     "Framework :: Django :: 5.2",
     "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
@@ -31,6 +32,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Libraries :: Application Frameworks",
 ]
 
@@ -41,3 +43,4 @@ Issues = "https://github.com/FraCata00/django-istat-italian-places/issues"
 
 [tool.setuptools.packages.find]
 include = ["comuni_italiani*"]
+exclude = ["comuni_italiani.tests*"]

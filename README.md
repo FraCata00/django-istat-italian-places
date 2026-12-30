@@ -108,4 +108,4 @@ pytest
 
 ## License
 
-BSD: see the [LICENSE](https://github.com/FraCata00/django-istat-italian-places/blob/main/LICENSE) file.
+BSD 2-Clause: see the [LICENSE](https://github.com/FraCata00/django-istat-italian-places/blob/main/LICENSE) file.

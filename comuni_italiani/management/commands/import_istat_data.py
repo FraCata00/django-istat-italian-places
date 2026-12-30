@@ -1,5 +1,6 @@
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
-from django.core.management.base import BaseCommand
+
 from comuni_italiani.models import Comune, Provincia, Regione
 from comuni_italiani.utils.italian_localization import OLD_CODE, get_comuni_italiani
 
@@ -14,10 +15,14 @@ class Command(BaseCommand):
         if not options["force"]:
             self.stdout.write(self.style.WARNING("Are you sure? [y/N]: "))
             if input().lower() not in ["y", "yes"]:
-                self.stdout.write(self.style.ERROR("Cancelled.")); return
+                self.stdout.write(self.style.ERROR("Cancelled."))
+                return
 
         self.stdout.write(self.style.WARNING("Downloading ISTAT data..."))
-        data_istat = get_comuni_italiani()
+        try:
+            data_istat = get_comuni_italiani()
+        except ValueError as error:
+            raise CommandError(f"Nothing was imported: {error}") from error
         total = len(data_istat)
         self.stdout.write(self.style.SUCCESS(f"Parsed {total} records"))
 
