@@ -35,7 +35,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/FraCata00/django-istat-italian-places"
+Homepage = "https://francescocataldo.dev/work/italian-places/"
+Source = "https://github.com/FraCata00/django-istat-italian-places"
 Issues = "https://github.com/FraCata00/django-istat-italian-places/issues"
 
 [tool.setuptools.packages.find]
