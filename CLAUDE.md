@@ -25,7 +25,7 @@ Other projects have foreign keys to these tables and call this API.
 ## The ISTAT file
 
 - `utils/italian_localization.py` downloads the `.xlsx`. ISTAT has not updated its CSV since January 2024.
-- The columns are found by their exact Italian name, with its line breaks and spaces. ISTAT renames them without notice: `istat-file.yml` tries the import every Monday. When it fails, use the `istat-file` skill.
+- The columns are found by their exact Italian name, with its line breaks and spaces. ISTAT renames them without notice: `istat-file.yml` tries the import every Monday. When it fails, use the `istat-file` skill. GitHub turns off the workflows with a schedule after 60 days without commits: if `gh workflow list -a` shows `disabled_inactivity`, tell Francesco.
 - Every value becomes text: codes keep their zeros, and `NA` is the sign of Napoli.
 - `denomination` is not unique: there are two comuni called Livo. `code` is.
 
