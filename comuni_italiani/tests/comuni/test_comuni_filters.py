@@ -51,9 +51,7 @@ class TestComuneFilters:
         ComuneFactory(province=p1)
         ComuneFactory(province=p2)
         ComuneFactory()
-        response = api_client.get(
-            reverse("comuni-list"), {"province_id": f"{p1.pk},{p2.pk}"}
-        )
+        response = api_client.get(reverse("comuni-list"), {"province_id": f"{p1.pk},{p2.pk}"})
         assert response.data["count"] == 2
 
     def test_filter_by_province_denomination(self, api_client, db):
@@ -61,9 +59,7 @@ class TestComuneFilters:
         p2 = ProvinciaFactory(denomination="Milano")
         ComuneFactory(province=p1)
         ComuneFactory(province=p2)
-        response = api_client.get(
-            reverse("comuni-list"), {"province_denomination": "Torino"}
-        )
+        response = api_client.get(reverse("comuni-list"), {"province_denomination": "Torino"})
         assert response.data["count"] == 1
 
     def test_filter_no_match_returns_empty(self, api_client, db):

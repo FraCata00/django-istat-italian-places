@@ -39,8 +39,26 @@ classifiers = [
 [project.urls]
 Homepage = "https://francescocataldo.dev/work/italian-places/"
 Source = "https://github.com/FraCata00/django-istat-italian-places"
+Changelog = "https://github.com/FraCata00/django-istat-italian-places/releases"
 Issues = "https://github.com/FraCata00/django-istat-italian-places/issues"
 
 [tool.setuptools.packages.find]
 include = ["comuni_italiani*"]
 exclude = ["comuni_italiani.tests*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "comuni_italiani.tests.settings"
+pythonpath = ["."]
+testpaths = ["comuni_italiani/tests"]
+# The tests marked "istat" download the real file: run them with `pytest -m istat`.
+addopts = "--tb=short -m 'not istat'"
+markers = ["istat: downloads the current file from ISTAT"]
+
+[tool.ruff]
+line-length = 119
+extend-exclude = ["migrations", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "DJ", "UP"]
+# Two published columns accept null: changing them needs a migration in every project.
+ignore = ["DJ001"]

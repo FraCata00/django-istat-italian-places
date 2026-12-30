@@ -44,9 +44,7 @@ class TestProvinciaFilters:
         ProvinciaFactory(region=r1)
         ProvinciaFactory(region=r2)
         ProvinciaFactory()
-        response = api_client.get(
-            reverse("province-list"), {"region_id": f"{r1.pk},{r2.pk}"}
-        )
+        response = api_client.get(reverse("province-list"), {"region_id": f"{r1.pk},{r2.pk}"})
         assert response.data["count"] == 2
 
     def test_filter_no_match_returns_empty(self, api_client, db):

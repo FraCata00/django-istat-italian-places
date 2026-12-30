@@ -5,6 +5,7 @@ changelog:
         - feature
         - enhancement
         - feat
+        - features
       exclude:
         labels:
           - dependencies

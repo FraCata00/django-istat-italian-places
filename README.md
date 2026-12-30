@@ -101,10 +101,7 @@ Places that no longer exist are not deleted, because your records can point to t
 
 ## Development
 
-```sh
-pip install -e . -r requirements-dev.txt
-pytest
-```
+See [CONTRIBUTING.md](https://github.com/FraCata00/django-istat-italian-places/blob/main/CONTRIBUTING.md).
 
 ## License
 
