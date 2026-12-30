@@ -64,7 +64,6 @@ class ProvinciaAdmin(admin.ModelAdmin):
             },
         ),
     ]
-    list_select_related = True
     autocomplete_fields = ["region"]
 
 
@@ -106,5 +105,4 @@ class ComuneAdmin(admin.ModelAdmin):
             },
         ),
     ]
-    list_select_related = True
     autocomplete_fields = ["province"]

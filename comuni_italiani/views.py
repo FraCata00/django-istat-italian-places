@@ -13,24 +13,20 @@ from comuni_italiani.serializers import (
 
 class LengthOfDenominationROMV(ReadOnlyModelViewSet):
     """
-    Mixin to order the queryset by the length of the denomination field.
-    - only during the search
+    Orders by name or, during a search, puts the shortest names first.
+    The primary key comes last: comuni can have the same name, and pagination
+    needs an order that never changes.
     """
 
     def get_queryset(self):
         queryset = super().get_queryset()
 
         if self.request.query_params.get("search"):
-            return queryset.order_by(Length("denomination"))
-        # if not searching, return the default queryset
-        return queryset
+            return queryset.order_by(Length("denomination"), "denomination", "pk")
+        return queryset.order_by("denomination", "pk")
 
 
 class RegioniAPIView(LengthOfDenominationROMV):
-    # TIPS:
-    # - use select_related() for ForeignKey and OneToOneField
-    # - use prefetch_related() for ManyToManyField and reverse ForeignKey
-
     serializer_class = RegioneSerializer
     queryset = Regione.objects.prefetch_related("provinces").all()
     search_fields = ["denomination"]
@@ -38,10 +34,6 @@ class RegioniAPIView(LengthOfDenominationROMV):
 
 
 class ProvinciaAPIView(LengthOfDenominationROMV):
-    # TIPS:
-    # - use select_related() for ForeignKey and OneToOneField
-    # - use prefetch_related() for ManyToManyField and reverse ForeignKey
-
     queryset = Provincia.objects.select_related("region").all()
     search_fields = ["denomination"]
     filterset_class = ProvinciaFilters
@@ -60,10 +52,6 @@ class ProvinciaAPIView(LengthOfDenominationROMV):
 
 
 class ComuneAPIView(LengthOfDenominationROMV):
-    # TIPS:
-    # - use select_related() for ForeignKey and OneToOneField
-    # - use prefetch_related() for ManyToManyField and reverse ForeignKey
-
     serializer_class = ComuneSerializer
     queryset = Comune.objects.select_related("province").all()
     search_fields = ["denomination"]

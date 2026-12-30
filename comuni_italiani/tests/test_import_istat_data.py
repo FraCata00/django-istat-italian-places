@@ -1,13 +1,17 @@
 from io import BytesIO
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import openpyxl
 import pytest
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 
 from comuni_italiani.models import Comune, Provincia
 from comuni_italiani.utils import italian_localization
-from comuni_italiani.utils.italian_localization import OLD_CODE, get_comuni_italiani
+from comuni_italiani.utils.italian_localization import (
+    COLUMNS,
+    OLD_CODE,
+    get_comuni_italiani,
+)
 
 PROVINCE = "Denominazione dell'Unità territoriale sovracomunale \n(valida a fini statistici)"
 
@@ -78,16 +82,36 @@ class TestImportIstatData:
         assert Provincia.objects.count() == 3
 
 
-def test_the_file_is_read_as_text():
+def excel_file(*rows):
     book = openpyxl.Workbook()
-    book.active.append(["Codice Regione", "Sigla automobilistica", "Denominazione altra lingua", OLD_CODE])
-    book.active.append(["20", "NA", None, 90064])
-    book.active.append([None, None, None, None])
+    for values in rows:
+        book.active.append(values)
     content = BytesIO()
     book.save(content)
-    with patch.object(italian_localization.requests, "get") as get:
-        get.return_value.content = content.getvalue()
-        rows = get_comuni_italiani()
-    assert rows == [
-        {"Codice Regione": "20", "Sigla automobilistica": "NA", "Denominazione altra lingua": "", OLD_CODE: "90064"}
-    ]
+    return patch.object(italian_localization.requests, "get", return_value=Mock(content=content.getvalue()))
+
+
+def test_the_file_is_read_as_text():
+    # Numbers become text, "NA" is Napoli and not an empty value, empty rows are skipped.
+    data = row("090064", "Sassari", "Sassari", "NA") | {"Denominazione altra lingua": ""}
+    values = [None if v == "" else int(v) if k == OLD_CODE else v for k, v in data.items()]
+    with excel_file(list(data), values, [None] * len(data)):
+        assert get_comuni_italiani() == [data]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("removed", COLUMNS)
+def test_a_file_without_a_column_changes_nothing(removed):
+    import_rows(*OLD_ROWS)
+    before = list(Comune.objects.values())
+    data = {k: v for k, v in NEW_ROWS[0].items() if k != removed}
+    with excel_file(list(data), list(data.values())), pytest.raises(CommandError) as error:
+        call_command("import_istat_data", force=True)
+    assert repr(removed) in str(error.value)
+    assert list(Comune.objects.values()) == before
+
+
+@pytest.mark.parametrize("rows", [[], [list(OLD_ROWS[0])]], ids=["empty", "only the header"])
+def test_a_file_without_comuni_is_an_error(rows):
+    with excel_file(*rows), pytest.raises(CommandError):
+        call_command("import_istat_data", force=True)

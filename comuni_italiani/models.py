@@ -1,48 +1,5 @@
 from django.db import models
 
-"""
-Directly from ISTAT CSV file at `http://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv`
-
-Permalink aggiornato: 30/06/2023
-Fonte: ISTAT
-
-Example of data GET from ISTAT:
-
-```json
-[
-    {
-        "Codice Regione": "01",
-        "Codice dell'Unità territoriale sovracomunale \n(valida a fini statistici)": "006",
-        "Codice Provincia (Storico)(1)": "006",
-        "Progressivo del Comune (2)": " 160 ",
-        "Codice Comune formato alfanumerico": "006160",
-        "Denominazione (Italiana e straniera)": "Serravalle Scrivia",
-        "Denominazione in italiano": "Serravalle Scrivia",
-        "Denominazione altra lingua": "",
-        "Codice Ripartizione Geografica": "1",
-        "Ripartizione geografica": "Nord-ovest",
-        "Denominazione Regione": "Piemonte",
-        "Denominazione dell'Unità territoriale sovracomunale \n(valida a fini statistici)": "Alessandria",
-        "Tipologia di Unità territoriale sovracomunale ": "1",
-        "Flag Comune capoluogo di provincia/città metropolitana/libero consorzio": "0",
-        "Sigla automobilistica": "AL",
-        "Codice Comune formato numerico": "6160",
-        "Codice Comune numerico con 110 province (dal 2010 al 2016)": "6160",
-        "Codice Comune numerico con 107 province (dal 2006 al 2009)": "6160",
-        "Codice Comune numerico con 103 province (dal 1995 al 2005)": "6160",
-        "Codice Catastale del comune": "I657",
-        "Codice NUTS1 2010": "ITC",
-        "Codice NUTS2 2010 (3) ": "ITC1",
-        "Codice NUTS3 2010": "ITC18",
-        "Codice NUTS1 2021": "ITC",
-        "Codice NUTS2 2021 (3) ": "ITC1",
-        "Codice NUTS3 2021": "ITC18",
-    },
-    ...
-]
-```
-"""
-
 
 class Regione(models.Model):
     data = models.JSONField(default=dict)

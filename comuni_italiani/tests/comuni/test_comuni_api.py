@@ -40,6 +40,13 @@ class TestComuniListAPI:
         lengths = [len(d) for d in denominations]
         assert lengths == sorted(lengths)
 
+    def test_search_has_a_fixed_order_for_names_of_the_same_length(self, api_client, db):
+        # Without it, a comune can be on two pages of the results, or on none.
+        second, third = ComuneFactory(denomination="Livo"), ComuneFactory(denomination="Livo")
+        first = ComuneFactory(denomination="Lino")
+        response = api_client.get(reverse("comuni-list"), {"search": "li"})
+        assert [c["id"] for c in response.data["results"]] == [first.pk, second.pk, third.pk]
+
 
 @pytest.mark.django_db
 class TestComuniDetailAPI:
