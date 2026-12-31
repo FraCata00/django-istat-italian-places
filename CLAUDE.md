@@ -35,6 +35,18 @@ Other projects have foreign keys to these tables and call this API.
 - The filters come from the settings of the project: `tests/settings.py` has the same ones as the README.
 - Each list makes a fixed number of queries. A new nested field needs its `select_related` or `prefetch_related`.
 
+## Documentation
+
+`docs/` is built by [Zensical](https://zensical.org/docs/) and published on GitHub Pages by `docs.yml`, when it changes on `main`. A change to a model, a filter or the import changes its page in the same PR. Run the examples before you write their result.
+
+```sh
+pip install -r requirements-docs.txt
+zensical serve
+zensical build --clean --strict    # stops on a broken link, as in CI
+```
+
+The README is also the page on PyPI: keep there the quick start, and the rest in `docs/`.
+
 ## Related repositories
 
 - [`django-istat-deploy`](https://github.com/FraCata00/django-istat-deploy) runs the public API linked in the README. It has the data of the day its image was built.

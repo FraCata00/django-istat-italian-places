@@ -1,0 +1,17 @@
+/* The orange of francescocataldo.dev. The theme sets its blue with two attributes. */
+[data-md-color-scheme="default"][data-md-color-scheme] {
+  --md-accent-fg-color: #af3a03;
+  --md-accent-fg-color--transparent: #af3a031a;
+  --md-typeset-a-color: #af3a03;
+}
+
+[data-md-color-scheme="slate"][data-md-color-scheme] {
+  --md-accent-fg-color: #fe8019;
+  --md-accent-fg-color--transparent: #fe80191a;
+  --md-typeset-a-color: #fe8019;
+}
+
+/* The names of the fields stay whole on a phone: the table scrolls. */
+.md-typeset td code {
+  white-space: nowrap;
+}
