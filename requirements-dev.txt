@@ -1,4 +1,5 @@
 pytest
 pytest-django
 factory-boy
+drf-spectacular
 ruff

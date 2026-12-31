@@ -2,28 +2,8 @@ from rest_framework import serializers
 
 
 class DynamicFieldsModelSerializer(serializers.ModelSerializer):
-    """
-    A ModelSerializer that takes an additional `fields` argument that
-    controls which fields should be displayed.
-
-    `Example usage`:
-
-    ```python
-    class TagSerializer((DynamicFieldsModelSerializer):
-        class Meta:
-            model = Tag
-            fields = "__all__"
-
-    class MySerializer(DynamicFieldsModelSerializer):
-        tags = TagSerializer(many=True, fields=['id', 'name'])
-
-        class Meta:
-            model = MyModel
-            fields = "__all__"
-    ```
-
-    In the example above, `tags` has only the `id` and `name` of each tag.
-    """
+    # Takes the names of the fields to keep: ComuneSerializer(comune, fields=["id", "code"]).
+    # This is a comment and not a docstring, which OpenAPI would show for every serializer.
 
     def __init__(self, *args, **kwargs):
         # Don't pass the 'fields' arg up to the superclass

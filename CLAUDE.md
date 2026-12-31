@@ -34,6 +34,7 @@ Other projects have foreign keys to these tables and call this API.
 - The order always ends with the primary key, or pagination can repeat a comune or skip it.
 - The filters come from the settings of the project: `tests/settings.py` has the same ones as the README.
 - Each list makes a fixed number of queries. A new nested field needs its `select_related` or `prefetch_related`.
+- The docstrings of the views and the `help_text` of the filters are public: the OpenAPI schema shows them. Notes on the code are comments. Each shape of the JSON has its own serializer class, or the schema gives two types the same name.
 
 ## Related repositories
 
