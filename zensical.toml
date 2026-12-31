@@ -1,0 +1,55 @@
+[project]
+site_name = "django-istat-italian-places"
+site_url = "https://francescocataldo.dev/django-istat-italian-places/"
+site_description = "The regions, provinces and municipalities of Italy as Django models, with the admin and a read-only API."
+site_author = "Francesco Cataldo"
+repo_url = "https://github.com/FraCata00/django-istat-italian-places"
+repo_name = "FraCata00/django-istat-italian-places"
+edit_uri = "edit/main/docs/"
+extra_css = ["stylesheets/extra.css"]
+strict = true
+nav = [
+  { "Quick start" = "index.md" },
+  { "Models" = "models.md" },
+  { "Updating the data" = "updating.md" },
+  { "API" = "api.md" },
+]
+
+[project.theme]
+language = "en"
+# The fonts of the system: no requests to Google.
+font = false
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+toc.permalink = true
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}

@@ -36,6 +36,18 @@ Other projects have foreign keys to these tables and call this API.
 - Each list makes a fixed number of queries. A new nested field needs its `select_related` or `prefetch_related`.
 - The docstrings of the views and the `help_text` of the filters are public: the OpenAPI schema shows them. Notes on the code are comments. Each shape of the JSON has its own serializer class, or the schema gives two types the same name.
 
+## Documentation
+
+`docs/` is built by [Zensical](https://zensical.org/docs/) and published on GitHub Pages by `docs.yml`, when it changes on `main`. A change to a model, a filter or the import changes its page in the same PR. Run the examples before you write their result.
+
+```sh
+pip install -r requirements-docs.txt
+zensical serve
+zensical build --clean --strict    # stops on a broken link, as in CI
+```
+
+The README is also the page on PyPI: keep there the quick start, and the rest in `docs/`.
+
 ## Related repositories
 
 - [`django-istat-deploy`](https://github.com/FraCata00/django-istat-deploy) runs the public API linked in the README. It has the data of the day its image was built.

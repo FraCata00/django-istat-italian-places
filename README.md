@@ -55,49 +55,23 @@ It needs Python 3.10 or later and Django 4.2 or later.
 
    The command asks for confirmation: `--force` skips the question.
 
-## Models
-
-A `Comune` belongs to a `Provincia`, and a `Provincia` to a `Regione`. Point your own models to them:
-
-```python
-from django.db import models
-
-
-class Customer(models.Model):
-    city = models.ForeignKey("comuni_italiani.Comune", on_delete=models.PROTECT)
-```
+## Use it
 
 ```python
 from comuni_italiani.models import Comune
 
-roma = Comune.objects.get(denomination="Roma")
-roma.code                          # "058091"
+roma = Comune.objects.get(code="058091")
 roma.province.auto_code            # "RM"
 roma.province.region.denomination  # "Lazio"
 ```
 
-The `data` field of each model keeps the original row of the ISTAT file, with the columns that have no field of their own, such as the cadastral code.
+Run `import_istat_data` again to update the data. The rows keep their primary key, also when ISTAT changes the code of a municipality, and no place is deleted: your foreign keys stay valid.
 
-## API
+## Documentation
 
-| Address | Content |
-|---|---|
-| `/comuni_italiani/regioni/` | Regions, with their provinces |
-| `/comuni_italiani/province/` | Provinces; the page of one lists its municipalities |
-| `/comuni_italiani/comuni/` | Municipalities, with their province |
-
-Add the `id` for a single one, as in `/comuni_italiani/comuni/1/`. The parameters are:
-
-- `search`: part of the name. The shortest names come first, so "roma" finds Roma before Romagnese.
-- `code`, `denomination`, `geographic_partition`: part of the value.
-- `region_id` for the provinces and `province_id` for the municipalities: one or more ids, separated by commas.
-- `province_denomination` and `progressive`, only for the municipalities: the exact value.
-
-## Updating the data
-
-Run `import_istat_data` again. The rows keep their primary key, also when ISTAT changes the code of a municipality or of a province, as in Sardinia in 2026.
-
-Places that no longer exist are not deleted, because your records can point to them. The [release notes](https://github.com/FraCata00/django-istat-italian-places/releases) say what to check when the change is large.
+- [Models](https://francescocataldo.dev/django-istat-italian-places/models/): the fields, and how to link your own models
+- [Updating the data](https://francescocataldo.dev/django-istat-italian-places/updating/): what changes, and what to check
+- [API](https://francescocataldo.dev/django-istat-italian-places/api/): the addresses and the parameters
 
 ## Development
 
